@@ -1,0 +1,21 @@
+# Xcode & SPM
+.DS_Store
+*/.DS_Store
+.build/
+Packages/
+Package.resolved
+*.xcodeproj
+*.xcworkspace
+xcuserdata/
+DerivedData/
+
+# App Bundles & Release
+*.app/
+*.dmg
+*.zip
+dist/
+
+# Logs & Temp
+*.log
+scratch/
+.system_generated/
