@@ -140,6 +140,17 @@ public final class MixerEngine: ObservableObject {
             syncTapForApp(app)
         }
 
+        // Apps that quit must release their tap and aggregate device, or they keep running.
+        for id in Array(taps.keys) where groupedApps[id] == nil {
+            taps.removeValue(forKey: id)?.deactivate()
+        }
+
+        // The volume keys and Control Center change the master volume behind our back.
+        let systemVolume = AudioDeviceManager.shared.masterVolume()
+        if abs(systemVolume - masterVolume) > 0.001 {
+            masterVolume = systemVolume
+        }
+
         // Sort: Playing applications first, then alphabetically
         newAppList.sort {
             if $0.isPlaying != $1.isPlaying {
