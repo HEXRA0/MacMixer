@@ -104,7 +104,7 @@ public enum AudioHardwareUtils {
         var isRunning: UInt32 = 0
         var isRunSize = UInt32(MemoryLayout<UInt32>.size)
         var runAddr = AudioObjectPropertyAddress(
-            mSelector: kAudioProcessPropertyIsRunning,
+            mSelector: kAudioProcessPropertyIsRunningOutput, // not the microphone
             mScope: kAudioObjectPropertyScopeGlobal,
             mElement: kAudioObjectPropertyElementMain
         )
